@@ -1102,7 +1102,7 @@ const xscene=new THREE.Scene();xscene.background=new THREE.Color('#ece6dc');
 const XCOL=[],XRECTS=[],XINTER=[],SLOTS=[];
 /* ---------- data: Google Apps Script 저장 서버 ---------- */
 /* ★ Apps Script를 웹 앱으로 배포한 뒤, 받은 주소(…/exec)를 아래 따옴표 안에 붙여 넣으세요. */
-const API_URL='';
+const API_URL='https://script.google.com/macros/s/AKfycbxeU5e23fpGXad7pDO7uBKRRay_k_KPOC1P3Mt9v2eaC0HQPSLT6IYvfUNEeN0xTDshpg/exec';
 const API={url:String(API_URL).trim()};
 const devId=(()=>{try{let d=localStorage.getItem('yh_dev');if(!d){d='d'+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('yh_dev',d)}return d}catch(e){return'd'+Math.random().toString(36).slice(2)}})();
 async function apiGet(params){const r=await fetch(API.url+'?'+new URLSearchParams(params).toString(),{redirect:'follow'});const j=await r.json();if(!j.ok)throw{code:j.code||'error'};return j}
